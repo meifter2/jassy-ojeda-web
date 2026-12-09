@@ -65,8 +65,8 @@
 
     <h2 class="gigs-title">Conciertos</h2>
 
-    <ul class="gigs-list">
-      @for (concert of concerts; track concert.id) {
+    <ul class="gigs-list" id="gigs-list">
+      @for (concert of visibleConcerts; track concert.id) {
         <li
           class="gig"
           [class.gig--upcoming]="concert.status === 'upcoming'"
@@ -106,6 +106,21 @@
         </li>
       }
     </ul>
+
+    @if (hiddenPastCount > 0) {
+      <div class="gigs-more">
+        <button
+          #pastToggle
+          type="button"
+          class="gigs-more__btn"
+          aria-controls="gigs-list"
+          [attr.aria-expanded]="showAllPast"
+          (click)="togglePastConcerts(pastToggle)"
+        >
+          {{ showAllPast ? 'Leer menos' : 'Leer más' }}
+        </button>
+      </div>
+    }
 
   </div>
 </section>

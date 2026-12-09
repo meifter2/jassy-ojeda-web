@@ -40,18 +40,47 @@ describe('HomeComponent', () => {
     expect(biographyImage.decoding).toBe('async');
   });
 
-  it('should render the concerts from data without the commented example', () => {
+  it('shows every upcoming concert and only the latest past ones', () => {
     const element = fixture.nativeElement as HTMLElement;
-    const renderedConcerts = Array.from(element.querySelectorAll<HTMLElement>('.gig'));
-    const cocheraConcert = renderedConcerts.find((concert) =>
-      concert.querySelector('.gig__venue')?.textContent?.includes('Cochera Cabaret'),
-    );
+    const pastShown = Math.min(HomeComponent.PAST_PREVIEW, component.pastConcerts.length);
+    const rendered = element.querySelectorAll<HTMLElement>('.gig');
 
-    expect(renderedConcerts.length).toBe(component.concerts.length);
-    expect(element.querySelectorAll('.gig--upcoming').length).toBe(0);
-    expect(cocheraConcert?.classList.contains('gig--past')).toBeTrue();
-    expect(cocheraConcert?.querySelector('.gig__badge')?.textContent).toContain(
-      'Concierto realizado',
+    expect(component.upcomingConcerts.length + component.pastConcerts.length).toBe(
+      component.concerts.length,
     );
+    expect(rendered.length).toBe(component.upcomingConcerts.length + pastShown);
+    expect(element.querySelectorAll('.gig--upcoming').length).toBe(
+      component.upcomingConcerts.length,
+    );
+    element.querySelectorAll('.gig--past').forEach((concert) => {
+      expect(concert.querySelector('.gig__badge')?.textContent).toContain('Concierto realizado');
+    });
+  });
+
+  it('expands and collapses the past concerts with "Leer más" / "Leer menos"', () => {
+    const element = fixture.nativeElement as HTMLElement;
+    const toggle = () => element.querySelector<HTMLButtonElement>('.gigs-more__btn');
+
+    if (component.hiddenPastCount === 0) {
+      expect(toggle()).toBeNull();
+      return;
+    }
+
+    const collapsedCount = element.querySelectorAll('.gig').length;
+    expect(toggle()?.textContent).toContain('Leer más');
+    expect(toggle()?.getAttribute('aria-expanded')).toBe('false');
+
+    toggle()!.click();
+    fixture.detectChanges();
+
+    expect(element.querySelectorAll('.gig').length).toBe(component.concerts.length);
+    expect(toggle()?.textContent).toContain('Leer menos');
+    expect(toggle()?.getAttribute('aria-expanded')).toBe('true');
+
+    toggle()!.click();
+    fixture.detectChanges();
+
+    expect(element.querySelectorAll('.gig').length).toBe(collapsedCount);
+    expect(toggle()?.textContent).toContain('Leer más');
   });
 });

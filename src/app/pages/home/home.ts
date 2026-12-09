@@ -9,7 +9,32 @@ import { buildConcertList, todayInSpain } from './concerts';
   styleUrl: './home.scss'
 })
 export class HomeComponent implements OnInit {
+  /** Conciertos realizados que se ven sin pulsar "Leer más". */
+  static readonly PAST_PREVIEW = 5;
+
   readonly concerts = buildConcertList(CONCERTS, todayInSpain());
+  readonly upcomingConcerts = this.concerts.filter((concert) => concert.status === 'upcoming');
+  readonly pastConcerts = this.concerts.filter((concert) => concert.status === 'past');
+  readonly hiddenPastCount = Math.max(0, this.pastConcerts.length - HomeComponent.PAST_PREVIEW);
+  showAllPast = false;
+
+  get visibleConcerts() {
+    const past = this.showAllPast
+      ? this.pastConcerts
+      : this.pastConcerts.slice(0, HomeComponent.PAST_PREVIEW);
+
+    return [...this.upcomingConcerts, ...past];
+  }
+
+  togglePastConcerts(button: HTMLElement): void {
+    this.showAllPast = !this.showAllPast;
+
+    // Al plegar la lista, la página se acorta: mantenemos el botón a la vista.
+    if (!this.showAllPast) {
+      setTimeout(() => button.scrollIntoView({ block: 'center' }));
+    }
+  }
+
   isMobile = false;
 
   ngOnInit(): void {

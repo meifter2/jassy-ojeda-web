@@ -364,6 +364,40 @@
   text-transform: uppercase;
 }
 
+/* "Leer más" / "Leer menos" de conciertos realizados */
+
+.gigs-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.gigs-more__btn {
+  background: none;
+  border: 0;
+  padding: 6px 4px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ca6702;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+
+  &:hover {
+    color: $color-accent-a;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #ca6702;
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+}
+
 /* Estilo especial para conciertos pasados */
 
 .gig--past .gig__city {
