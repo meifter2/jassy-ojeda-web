@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './shared/header/header';
 import { FooterComponent } from './shared/footer/footer';
+import { AnalyticsService } from './shared/analytics';
 
 @Component({
   selector: 'app-root',
@@ -10,4 +11,8 @@ import { FooterComponent } from './shared/footer/footer';
   templateUrl: './app.html',
   styleUrls: ['./app.scss'],
 })
-export class App {}
+export class App {
+  constructor() {
+    inject(AnalyticsService).start();
+  }
+}

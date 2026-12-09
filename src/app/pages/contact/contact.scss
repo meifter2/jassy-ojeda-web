@@ -2,11 +2,13 @@
   min-height: 90vh;
   display: flex;
   justify-content: center;
-  align-items: center;
   background-color: #fdf6e3; // Fondo crema pastel suave
-  padding: 40px 20px;
+  // El menú es fijo (78px): dejamos su hueco para que no tape la tarjeta.
+  align-items: flex-start;
+  padding: calc(78px + 40px) 20px 60px;
 
   .contacto-card {
+    margin-block: auto; // centrada si cabe, sin meterse bajo el menú si no
     background: #ffffff;
     width: 100%;
     max-width: 600px;
@@ -46,17 +48,25 @@
     gap: 15px;
 
     input, textarea {
+      box-sizing: border-box;
       width: 100%;
       padding: 16px;
       border: 1px solid #f0f0f0;
       border-radius: 15px;
       background-color: #fafafa;
+      font-family: inherit;
       font-size: 1rem;
+      color: #333;
       transition: all 0.3s ease;
+
+      &::placeholder {
+        opacity: 1;
+        color: #999;
+      }
 
       &:focus {
         outline: none;
-        border-color: #f3cf7a;
+        border-color: #d9a93a;
         background-color: #fff;
         box-shadow: 0 5px 15px rgba(243, 207, 122, 0.1);
       }
@@ -106,4 +116,9 @@
       }
     }
   }
+}
+
+.contacto-section .contacto-form textarea {
+  resize: vertical;
+  min-height: 140px;
 }

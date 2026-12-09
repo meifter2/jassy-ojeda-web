@@ -7,13 +7,16 @@ https://meifter2.github.io/jassy-ojeda-web/ — textos de la web en español.
 
 - `src/app/pages/home/` — portada: cartel (hero), Spotify + videoclip destacado, conciertos, "Sobre mí".
   - `concerts.data.ts` — **lista de conciertos** (solo datos; instrucciones arriba del fichero).
-  - `concerts.ts` — calcula próximo/realizado con la fecha de España y ordena la lista.
+  - `concerts.ts` — calcula próximo/realizado con la fecha de España, ordena la lista, y genera el enlace
+    "Cómo llegar" (Maps), el .ics de "Añadir al calendario" y los datos para Google (schema.org MusicEvent).
   - `home.ts` — muestra todos los próximos + 5 últimos realizados (`PAST_PREVIEW`) con "Leer más / Leer menos".
   - `home.html` — el videoclip destacado de la portada es un `<iframe>` de YouTube escrito a mano aquí.
 - `src/app/pages/videos/videos.data.ts` — **lista de videoclips** (el más nuevo primero).
 - `src/app/pages/album/{coleccion-de-suenos,se-fue-el-verano}/` — páginas de álbum (+ `shared/album-gallery`).
 - `src/app/pages/contact/` — formulario con EmailJS (`contact.config.ts`, claves públicas).
 - `src/app/shared/{header,footer}/` — menú y pie (enlaces a Instagram, Spotify, YouTube).
+- `src/app/shared/analytics.ts` — contador de visitas GoatCounter (sin cookies); se enciende con `GOATCOUNTER_CODE`.
+- `src/app/site.config.ts` — `SITE_URL` (URL pública), imagen al compartir y `GOATCOUNTER_CODE`.
 - `src/index.html` — título, descripción y etiquetas Open Graph; imagen al compartir: `public/og-image.jpg` (1200×630).
 - `src/assets/images/` — fotos y portadas (pesadas: no abrirlas salvo que haga falta verlas).
 - `.github/workflows/deploy.yml` — en cada push a `main`: type-check, tests, build con
