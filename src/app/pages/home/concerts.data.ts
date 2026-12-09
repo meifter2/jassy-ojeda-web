@@ -33,8 +33,7 @@ export const CONCERTS: readonly Concert[] = [
     city: 'Madrid, España',
     venue: 'Peor para el Sol',
     time: '20:30',
-    status: 'upcoming',
-    ticketUrl: 'https://www.giglon.com/todos?idEvent=jassy-ojeda-en-madrid',
+    status: 'past',
   },
   {
     id: 'cochera-cabaret-2026-06-21',
