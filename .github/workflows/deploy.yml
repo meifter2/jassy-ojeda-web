@@ -47,6 +47,12 @@ jobs:
       - name: Build Angular app
         run: npx ng build --configuration production --base-href /jassy-ojeda-web/
 
+      # GitHub Pages no conoce las rutas de Angular (/videos, /contacto...).
+      # Sirviendo index.html como 404.html, al recargar o abrir un enlace
+      # directo se carga la app y el router muestra la página correcta.
+      - name: Add SPA fallback for GitHub Pages
+        run: cp dist/jassy-ojeda-web/browser/index.html dist/jassy-ojeda-web/browser/404.html
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
