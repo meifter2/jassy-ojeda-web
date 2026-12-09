@@ -1,5 +1,6 @@
 import { Component, HostListener, OnInit } from '@angular/core';
 import { CONCERTS } from './concerts.data';
+import { buildConcertList, todayInSpain } from './concerts';
 
 @Component({
   selector: 'app-home',
@@ -8,7 +9,7 @@ import { CONCERTS } from './concerts.data';
   styleUrl: './home.scss'
 })
 export class HomeComponent implements OnInit {
-  readonly concerts = CONCERTS;
+  readonly concerts = buildConcertList(CONCERTS, todayInSpain());
   isMobile = false;
 
   ngOnInit(): void {
