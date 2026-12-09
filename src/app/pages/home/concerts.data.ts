@@ -33,6 +33,24 @@ export type Concert = {
 
 export const CONCERTS: readonly Concert[] = [
   {
+    id: 'feria-torremolinos-2026-09-26',
+    date: '2026-09-26',
+    city: 'Torremolinos (Málaga), España',
+    venue: 'Feria de Torremolinos',
+  },
+  {
+    id: 'movida-flamenca-2-2026-08-01',
+    date: '2026-08-01',
+    city: 'Estepona (Málaga), España',
+    venue: 'Movida Flamenca 2',
+  },
+  {
+    id: 'plaza-nogalera-2026-07-23',
+    date: '2026-07-23',
+    city: 'Torremolinos (Málaga), España',
+    venue: 'Inauguración de la Plaza de la Nogalera',
+  },
+  {
     id: 'peor-para-el-sol-2026-12-06',
     date: '2026-12-06',
     city: 'Madrid, España',
