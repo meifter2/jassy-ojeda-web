@@ -30,6 +30,6 @@ describe('VideosComponent', () => {
     expect(element.querySelectorAll('.video-item').length).toBe(component.videos.length);
     expect(element.querySelectorAll('iframe').length).toBe(component.videos.length);
     expect(renderedTitles).toEqual(component.videos.map((video) => video.title));
-    expect(element.querySelectorAll('iframe[referrerpolicy]').length).toBe(3);
+    expect(element.querySelectorAll('iframe[referrerpolicy]').length).toBe(4);
   });
 });

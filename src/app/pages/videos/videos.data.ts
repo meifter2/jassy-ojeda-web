@@ -10,6 +10,15 @@ export type Video = {
 
 export const VIDEOS: readonly Video[] = [
   {
+    id: 'V-IAuct8V-c',
+    title: 'AL LADITO MIA (con GKO)',
+    accessibleTitle: 'Jassy Ojeda y GKO - Al Ladito Mia',
+    embedUrl: 'https://www.youtube.com/embed/V-IAuct8V-c?si=ekZ49riSjMieygb_',
+    width: 560,
+    height: 315,
+    referrerPolicy: 'strict-origin-when-cross-origin',
+  },
+  {
     id: '_qJ9Oa-i498',
     title: 'LA ISLA DEL ENCANTO',
     accessibleTitle: 'Jassy Ojeda - LA ISLA DEL ENCANTO',
