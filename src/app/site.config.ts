@@ -11,4 +11,4 @@
  */
 export const SITE_URL = 'https://jassyojeda.com/';
 export const SHARE_IMAGE_URL = `${SITE_URL}og-image.jpg`;
-export const GOATCOUNTER_CODE = '';
+export const GOATCOUNTER_CODE = 'jassyojeda';
