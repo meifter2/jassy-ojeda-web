@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Páginas de la web para Google. Si se añade una página nueva, añádela aquí. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://jassyojeda.com/</loc></url>
+  <url><loc>https://jassyojeda.com/videos</loc></url>
+  <url><loc>https://jassyojeda.com/album/coleccion-de-suenos</loc></url>
+  <url><loc>https://jassyojeda.com/album/se-fue-el-verano</loc></url>
+  <url><loc>https://jassyojeda.com/contacto</loc></url>
+</urlset>

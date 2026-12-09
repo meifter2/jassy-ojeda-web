@@ -23,6 +23,8 @@ Publicación (las dos se disparan con cada push a `main`):
 - `src/app/shared/analytics.ts` — contador de visitas GoatCounter (sin cookies); se enciende con `GOATCOUNTER_CODE`.
 - `src/app/site.config.ts` — `SITE_URL` (https://jassyojeda.com/), imagen al compartir y `GOATCOUNTER_CODE`.
 - `src/app/shared/canonical.ts` — `<link rel="canonical">` por ruta hacia `SITE_URL`.
+- `src/app/shared/seo.ts` — título y meta descripción por página, sacados de `title` y `data.description` en `app.routes.ts`.
+- `public/robots.txt`, `public/sitemap.xml` — para Google. Ficha de artista (schema.org MusicGroup, `@id` `#artista`) en `src/index.html`.
 - `src/index.html` — título, descripción y etiquetas Open Graph; imagen al compartir: `public/og-image.jpg` (1200×630).
 - `src/assets/images/` — fotos y portadas (pesadas: no abrirlas salvo que haga falta verlas).
 - `.github/workflows/deploy.yml` — en cada push a `main`: type-check, tests, build con
@@ -34,6 +36,8 @@ Publicación (las dos se disparan con cada push a `main`):
   y opcionales `time`, `ticketUrl`. No hay campo de estado: pasa a "realizado" solo el día siguiente.
 - **Añadir videoclip**: bloque al principio de `VIDEOS` en `videos.data.ts`. Si lleva `referrerPolicy`,
   actualiza el número esperado en `videos.spec.ts` (`iframe[referrerpolicy]`).
+- **Añadir una página**: ruta en `app.routes.ts` con `title` y `data.description`, y su `<url>` en `public/sitemap.xml`
+  (un test comprueba que todas las rutas están en el sitemap).
 - **Cambiar vídeo destacado de la portada**: `src` y `title` del iframe + el `<h3>` en `home.html`.
 
 ## Comandos

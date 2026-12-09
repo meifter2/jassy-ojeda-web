@@ -179,7 +179,13 @@ export function concertsStructuredData(
   siteUrl: string,
   imageUrl: string,
 ): object {
-  const performer = { '@type': 'MusicGroup', name: 'Jassy Ojeda', url: siteUrl };
+  // Mismo @id que la ficha de artista de index.html: Google lo une al artista.
+  const performer = {
+    '@type': 'MusicGroup',
+    '@id': `${siteUrl}#artista`,
+    name: 'Jassy Ojeda',
+    url: siteUrl,
+  };
 
   return {
     '@context': 'https://schema.org',
