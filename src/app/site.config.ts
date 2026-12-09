@@ -9,6 +9,6 @@
  * Si la cuenta es https://jassyojeda.goatcounter.com, el código es 'jassyojeda'.
  * Vacío = contador apagado.
  */
-export const SITE_URL = 'https://meifter2.github.io/jassy-ojeda-web/';
+export const SITE_URL = 'https://jassyojeda.com/';
 export const SHARE_IMAGE_URL = `${SITE_URL}og-image.jpg`;
 export const GOATCOUNTER_CODE = '';

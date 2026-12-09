@@ -1,7 +1,12 @@
 # Web de Jassy Ojeda
 
-Web de artista en Angular 20 (standalone, rutas lazy), publicada en GitHub Pages:
-https://meifter2.github.io/jassy-ojeda-web/ — textos de la web en español.
+Web de artista en Angular 20 (standalone, rutas lazy) — textos de la web en español.
+
+Publicación (las dos se disparan con cada push a `main`):
+- **Vercel → https://jassyojeda.com/ (la oficial).** Build `ng build` en la raíz; `vercel.json` reescribe
+  las rutas a `index.html`. Cada push a otra rama crea una vista previa en Vercel.
+- GitHub Pages → https://meifter2.github.io/jassy-ojeda-web/ (copia; su workflow además pasa los tests).
+  Cada página declara como canónica su dirección en jassyojeda.com (`shared/canonical.ts`).
 
 ## Mapa (no hace falta explorar el repo)
 
@@ -16,7 +21,8 @@ https://meifter2.github.io/jassy-ojeda-web/ — textos de la web en español.
 - `src/app/pages/contact/` — formulario con EmailJS (`contact.config.ts`, claves públicas).
 - `src/app/shared/{header,footer}/` — menú y pie (enlaces a Instagram, Spotify, YouTube).
 - `src/app/shared/analytics.ts` — contador de visitas GoatCounter (sin cookies); se enciende con `GOATCOUNTER_CODE`.
-- `src/app/site.config.ts` — `SITE_URL` (URL pública), imagen al compartir y `GOATCOUNTER_CODE`.
+- `src/app/site.config.ts` — `SITE_URL` (https://jassyojeda.com/), imagen al compartir y `GOATCOUNTER_CODE`.
+- `src/app/shared/canonical.ts` — `<link rel="canonical">` por ruta hacia `SITE_URL`.
 - `src/index.html` — título, descripción y etiquetas Open Graph; imagen al compartir: `public/og-image.jpg` (1200×630).
 - `src/assets/images/` — fotos y portadas (pesadas: no abrirlas salvo que haga falta verlas).
 - `.github/workflows/deploy.yml` — en cada push a `main`: type-check, tests, build con
